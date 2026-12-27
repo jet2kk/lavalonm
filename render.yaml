@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: lavalink-v4-node
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: LAVALINK_SERVER_PASSWORD
+        generateValue: true
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx384M -XX:MaxMetaspaceSize=160M"
+      - key: SPOTIFY_CLIENT_ID
+        sync: false
+      - key: SPOTIFY_CLIENT_SECRET
+        sync: false
